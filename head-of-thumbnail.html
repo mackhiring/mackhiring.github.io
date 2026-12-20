@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Head of Thumbnail | Mack is hiring</title>
+<meta name="description" content="Own every thumbnail on the channel. Watch my video, do the test, apply.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Head of Thumbnail | Mack is hiring">
+<meta property="og:description" content="Own every thumbnail on the channel. Watch my video, do the test, apply.">
+<meta property="og:image" content="https://harrybrownvideo-cloud.github.io/mack-hiring/preview.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:url" content="https://harrybrownvideo-cloud.github.io/mack-hiring/head-of-thumbnail.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     EDIT THESE FIRST (or ask Claude to): see CONFIG in the script
+     at the bottom of this file. Everything else can stay as is.
+     ============================================================ */
+  :root {
+    --paper: #ffffff;
+    --ink: #111111;
+    --soft: #5b5b5b;
+    --line: #e6e6e6;
+    --marker: #e3271b;
+    --hand: "Gaegu", "Comic Sans MS", cursive;
+    --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--paper); color: var(--ink); }
+  body { font: 17px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+
+  /* header strip, like the channel banner */
+  .banner {
+    border-bottom: 2px solid var(--ink);
+    padding: 26px 0 18px;
+    text-align: center;
+    font-family: var(--hand);
+    font-size: 30px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .banner span { letter-spacing: 0; }
+
+  .hero { padding: 56px 0 28px; }
+  .hero h1 {
+    font-size: clamp(38px, 6.4vw, 64px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin: 0 0 22px;
+    font-weight: 800;
+  }
+  .circled { position: relative; white-space: nowrap; margin: 0 .14em; }
+  .circled svg { position: absolute; left: -10%; top: -18%; width: 120%; height: 136%; pointer-events: none; }
+  .hero p { max-width: 640px; margin: 0 0 14px; }
+  .note {
+    font-family: var(--hand);
+    font-size: 23px;
+    line-height: 1.2;
+    color: var(--marker);
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border: 2px solid var(--ink);
+    margin: 30px 0 10px;
+  }
+  .facts div { padding: 14px 16px; border-right: 2px solid var(--ink); }
+  .facts div:last-child { border-right: 0; }
+  .facts small { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--soft); margin-bottom: 4px; }
+  .facts b { font-size: 17px; }
+
+  .jump { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 0; }
+  .jump a {
+    text-decoration: none; font-weight: 700; font-size: 15px;
+    border: 2px solid var(--ink); padding: 9px 14px; border-radius: 999px;
+  }
+  .jump a:hover { background: var(--ink); color: var(--paper); }
+
+  /* roles */
+  .role { border-top: 2px solid var(--ink); padding: 54px 0 60px; }
+  .role-head { display: flex; align-items: baseline; gap: 18px; margin-bottom: 8px; }
+  .num { font-family: var(--hand); font-size: 44px; color: var(--marker); line-height: 1; }
+  .role h2 { font-size: clamp(30px, 4.6vw, 44px); margin: 0; letter-spacing: -0.02em; line-height: 1.05; }
+  .lede { font-size: 19px; max-width: 660px; margin: 14px 0 26px; }
+
+  .video {
+    position: relative; aspect-ratio: 16 / 9; width: 100%;
+    background: #f4f4f4; border: 2px solid var(--ink); margin: 0 0 30px;
+  }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video .empty {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; padding: 20px;
+  }
+  .video .empty .note { font-size: 28px; color: var(--ink); }
+  .video .empty small { color: var(--soft); margin-top: 6px; }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; margin-bottom: 34px; }
+  h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .1em; margin: 0 0 10px; }
+  ul.plain { margin: 0; padding-left: 18px; }
+  ul.plain li { margin-bottom: 6px; }
+
+  .test { border: 2px solid var(--ink); padding: 26px 26px 10px; position: relative; }
+  .test-label {
+    position: absolute; top: -17px; left: 18px; background: var(--paper); padding: 0 8px;
+    font-family: var(--hand); font-size: 27px; line-height: 1; color: var(--marker);
+  }
+  ol.tasks { list-style: none; counter-reset: t; margin: 6px 0 0; padding: 0; }
+  ol.tasks > li { counter-increment: t; position: relative; padding: 0 0 18px 44px; }
+  ol.tasks > li::before {
+    content: counter(t); position: absolute; left: 0; top: 1px;
+    width: 28px; height: 28px; border: 2px solid var(--ink); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px;
+  }
+  ol.tasks b { display: block; font-size: 18px; margin-bottom: 2px; }
+  ol.tasks p { margin: 0; color: #333; }
+  .vids { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 12px 0 4px; }
+  .vids a { text-decoration: none; display: block; }
+  .vids img { width: 100%; display: block; border: 2px solid var(--ink); aspect-ratio: 16/9; object-fit: cover; }
+  .vids span { display: block; font-weight: 700; font-size: 14px; margin-top: 6px; }
+
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+  .btn {
+    display: inline-block; text-decoration: none; font-weight: 800; font-size: 16px;
+    padding: 14px 22px; border: 2px solid var(--ink); background: var(--ink); color: var(--paper);
+  }
+  .btn.ghost { background: var(--paper); color: var(--ink); }
+  .btn:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--marker); }
+  .btn.off { opacity: .45; pointer-events: none; }
+
+  .how { border-top: 2px solid var(--ink); padding: 54px 0 40px; }
+  .how h2 { font-size: clamp(28px, 4vw, 38px); margin: 0 0 20px; letter-spacing: -0.02em; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+  .steps b { display: block; font-size: 18px; margin: 6px 0 4px; }
+  .steps p { margin: 0; color: #333; }
+  .steps .note { font-size: 34px; }
+
+  footer { border-top: 2px solid var(--ink); padding: 26px 0 44px; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  footer .note { color: var(--ink); font-size: 26px; }
+  footer p { margin: 0; color: var(--soft); }
+
+  @media (max-width: 700px) {
+    body { font-size: 16px; }
+    .wrap { padding: 0 16px; }
+    .banner { font-size: 22px; letter-spacing: .1em; }
+    .hero { padding-top: 36px; }
+    .facts { grid-template-columns: 1fr 1fr; }
+    .facts div:nth-child(2) { border-right: 0; }
+    .facts div:nth-child(-n+2) { border-bottom: 2px solid var(--ink); }
+    .cols, .steps, .vids { grid-template-columns: 1fr; }
+    .test { padding: 24px 16px 6px; }
+    .btn { width: 100%; text-align: center; }
+  }
+  .role { border-top: 0; padding: 40px 0 60px; }
+  .role h2 { font-size: clamp(38px, 6.4vw, 64px); line-height: 1.02; font-weight: 800; }
+  .kicker { font-family: var(--hand); font-size: 26px; color: var(--marker); line-height: 1; margin: 0 0 6px; }
+  .pick { font-family: var(--hand); font-size: 30px; line-height: 1.1; margin: 34px 0 0; text-align: center; }
+  .pick .arrow { display: block; font-size: 40px; color: var(--marker); }
+  .hero.home { padding-bottom: 20px; }
+
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 880px; margin: 0 auto; padding: 16px 20px 0; }
+  .topbar .home { font-family: var(--hand); font-size: 26px; text-decoration: none; letter-spacing: .12em; text-transform: uppercase; }
+  .topbar nav { display: flex; gap: 18px; flex-wrap: wrap; justify-content: flex-end; }
+  .topbar nav a { text-decoration: none; font-size: 14px; font-weight: 700; color: var(--soft); }
+  .topbar nav a.on, .topbar nav a:hover { color: var(--ink); }
+  .cards { display: grid; gap: 16px; margin: 18px 0 64px; }
+  .card { display: flex; align-items: center; justify-content: space-between; gap: 16px; background: var(--ink); color: var(--paper); text-decoration: none; padding: 30px 34px; transition: transform .12s, box-shadow .12s; }
+  .card:hover { transform: translate(-3px,-3px); box-shadow: 6px 6px 0 var(--marker); }
+  .card small { display: block; font-family: var(--hand); font-size: 22px; color: var(--marker); margin-bottom: 2px; }
+  .card b { font-size: 34px; letter-spacing: -.02em; line-height: 1.05; }
+  .card .go { font-family: var(--hand); font-size: 24px; white-space: nowrap; }
+  .card .go span { color: var(--marker); font-size: 30px; }
+  @media (max-width: 700px) {
+    .topbar { flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px 16px 0; }
+    .topbar nav { justify-content: flex-start; gap: 6px 14px; }
+    .topbar nav a { font-size: 13px; }
+    .card { padding: 22px 20px; }
+    .card b { font-size: 26px; }
+    .card .go { font-size: 0; }
+    .card .go span { font-size: 30px; }
+    .hero h1 { font-size: 40px; }
+    .facts b { font-size: 15px; }
+    .dl-btns .btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar"><a class="home" href="index.html">mack</a><nav><a href="index.html">Home</a><a href="prodigy-editor.html">Prodigy Editor</a><a href="head-of-vertical.html">Head of Vertical</a><a href="head-of-thumbnail.html" class="on">Head of Thumbnail</a></nav></header>
+<div class="banner">we're hiring <span>:)</span></div>
+
+<div class="wrap">
+  <section class="role" id="thumbnail">
+    <p class="kicker">mack is hiring a</p>
+    <div class="role-head"><h2>Head of Thumbnail</h2></div>
+    <p class="lede">A video doesn't exist until someone clicks it. You'll own every thumbnail on the channel, from the first sketch to what we shoot on set to the final image.</p>
+
+    <div class="video" data-video="thumbnail"></div>
+
+    <div class="cols">
+      <div>
+        <h3>What you'd do</h3>
+        <ul class="plain">
+          <li>Come up with the concept for every thumbnail, early, before we shoot</li>
+          <li>Direct the thumbnail photos on set</li>
+          <li>Design, test, and keep pushing click-through</li>
+        </ul>
+      </div>
+      <div>
+        <h3>You're probably</h3>
+        <ul class="plain">
+          <li>Great in Photoshop, and you can sketch an idea in thirty seconds</li>
+          <li>Someone who can explain why a thumbnail works, not just make one</li>
+          <li>Already doing this for channels, or for yourself</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="test">
+      <span class="test-label">the test</span>
+      <ol class="tasks">
+        <li><b>Show me what you've done.</b><p>Thumbnails you've made, the channels they were for, and any results you can share (CTR, views, before and after).</p></li>
+        <li><b>Redo any two of our thumbnails.</b><p>Pick any two videos from the channel. Not a touch-up, a completely new concept for each, and a few sentences on why yours gets more clicks. These two are fair game, but so is anything else on the channel.</p>
+          <div class="vids">
+            <a href="https://www.youtube.com/watch?v=jfK6t9RpAAk" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/jfK6t9RpAAk/hqdefault.jpg" alt="Kill The Robot To Survive thumbnail"><span>Kill The Robot To Survive</span></a>
+            <a href="https://www.youtube.com/watch?v=HJING7wPzIc" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/HJING7wPzIc/hqdefault.jpg" alt="100 People Fight To The Death thumbnail"><span>100 People Fight To The Death</span></a>
+          </div>
+        </li>
+        <li><b>Film a 60-second intro.</b><p>Required. Who you are and why you're the one for this role.</p></li>
+      </ol>
+    </div>
+
+    <div class="btns">
+      <a class="btn" data-apply="thumbnail" target="_blank" rel="noopener">Apply for Head of Thumbnail</a>
+    </div>
+  </section>
+
+  <section class="how" id="apply">
+    <h2>How to apply</h2>
+    <div class="steps">
+      <div><span class="note">1.</span><b>Watch my video</b><p>at the top of this page. It explains what I'm actually looking for.</p></div>
+      <div><span class="note">2.</span><b>Do the test</b><p>Send everything as links: unlisted YouTube, or Google Drive set to "anyone with the link can view." If I can't open it, I can't watch it.</p></div>
+      <div><span class="note">3.</span><b>Film a 60-second intro</b><p>Required for every role. Who you are and why you're the right person for this job.</p></div>
+      <div><span class="note">4.</span><b>Fill out the form</b><p>Hit the apply button above. Going for more than one role? Fill out each role's form. I review every single application.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="note">see you on set :) &nbsp;- mack</span>
+    <p data-cfg="contact"></p>
+  </footer>
+</div>
+
+<script>
+/* ============================================================
+   CONFIG: this is the only part that should need editing.
+   Paste a YouTube link (unlisted is fine) into each video slot.
+   Leave a slot as "" and the page shows a placeholder instead.
+   ============================================================ */
+var CONFIG = {
+  videos: {
+    vertical:  "https://youtu.be/cyDE-IAxW_g",   // Head of Vertical explainer, e.g. "https://youtu.be/XXXXXXXXXXX"
+    editor:    "https://youtu.be/I09vANuf2To",   // Prodigy Editor explainer
+    thumbnail: "https://youtu.be/JG4tn6Z9TNw"    // Head of Thumbnail explainer
+  },
+  forms: {           // Google Form links (the viewform URL), one per role
+    vertical:  "https://docs.google.com/forms/d/e/1FAIpQLSc4nuhNi607PZ5IgfKunNwCCeYSLYD8Gmo4Vbr0v6Cfs1NpkA/viewform",
+    editor:    "https://docs.google.com/forms/d/e/1FAIpQLSeW77wHwl48RLX2y-j7Vt9Sv4-DsRQojXIDDqeVTXbx0x3mjw/viewform",
+    thumbnail: "https://docs.google.com/forms/d/e/1FAIpQLSflQIGhY3YcIupPgZI6yZI2vf3mvlm5x940VAHHyZAcJmckjg/viewform"
+  },
+  rawFootageProxy: "", // link for the "Download Proxy (11G)" button
+  rawFootageFull:  "", // link for the "Download Full Res (1.3T)" button
+  footageNote: "Footage drops soon. Check back here.", // set to "" once the download links are in
+
+  location:   "Los Angeles",
+  type:       "Full-time",
+  start:      "ASAP",
+  deadline:   "No deadline. Rolling.",
+  contact:    "Questions? harrybrown.video@gmail.com"
+};
+
+(function () {
+  function ytId(u) {
+    if (!u) return "";
+    var m = u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/);
+    return m ? m[1] : (/^[\w-]{11}$/.test(u) ? u : "");
+  }
+  document.querySelectorAll("[data-video]").forEach(function (box) {
+    var id = ytId(CONFIG.videos[box.getAttribute("data-video")]);
+    box.innerHTML = id
+      ? '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?rel=0" title="Role explainer" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>'
+      : '<div class="empty"><span class="note">my video for this role is coming soon</span><small>Check back, this is where I explain the job.</small></div>';
+  });
+  document.querySelectorAll("[data-cfg]").forEach(function (el) {
+    el.textContent = CONFIG[el.getAttribute("data-cfg")] || "";
+  });
+  document.querySelectorAll("[data-apply]").forEach(function (a) {
+    var u = CONFIG.forms[a.getAttribute("data-apply")];
+    if (u) a.href = u; else a.classList.add("off");
+  });
+  document.querySelectorAll("[data-link]").forEach(function (a) {
+    var u = CONFIG[a.getAttribute("data-link")];
+    if (u) a.href = u; else a.classList.add("off");
+  });
+  // Google Sites embeds don't scroll to #anchors on their own
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var t = document.querySelector(a.getAttribute("href"));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: "smooth" }); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
